@@ -1,26 +1,163 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Bright indigo brand on white, cool grey surfaces. "ink" is the brand colour, "redpen" marks wrong answers. */
+@theme {
+  --color-ink: #4255ff;
+  --color-ink-dark: #3846d6;
+  --color-ink-50: #edefff;
+  --color-ink-100: #dbdfff;
+  --color-page: #f6f7fb;
+  --color-paper: #ffffff;
+  --color-text: #282e3e;
+  --color-muted: #586380;
+  --color-line: #d9dde8;
+  --color-redpen: #d6334a;
+  --color-pass: #12805c;
+  --color-star: #ffcd1f;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .btn,
+  .btn-quiet,
+  .btn-soft {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0 1.1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn {
+    background: var(--color-ink);
+    color: white;
+  }
+  .btn:hover {
+    background: var(--color-ink-dark);
+  }
+  .btn-quiet {
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+  .btn-quiet:hover,
+  .btn-soft:hover {
+    background: var(--color-ink-50);
+  }
+  .btn-soft {
+    background: var(--color-page);
+    color: var(--color-text);
+  }
+  :is(.btn, .btn-quiet, .btn-soft):disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .icon-btn {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    color: var(--color-muted);
+  }
+  .icon-btn:hover {
+    background: var(--color-page);
+    color: var(--color-text);
+  }
+  .icon-btn:disabled {
+    opacity: 0.4;
+  }
+  /* Filled fields: grey until focused, then an ink underline. */
+  .field {
+    width: 100%;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0.5rem;
+    background: var(--color-page);
+    padding: 0.65rem 0.9rem;
+  }
+  .field:focus-visible {
+    outline: none;
+    border-bottom-color: var(--color-ink);
+  }
+  .menu-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    text-align: left;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  .menu-item:hover {
+    background: var(--color-page);
+  }
+}
+
+/* Raised white card: flashcards, empty states, finish screens. */
+.surface {
+  background-color: var(--color-paper);
+  box-shadow: 0 0.25rem 1rem rgba(40, 46, 62, 0.1);
+}
+
+/* Flip card: only animates when the learner flips it. */
+.flip {
+  perspective: 1200px;
+}
+.flip-inner {
+  position: relative;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.flip-inner[data-flipped="true"] {
+  transform: rotateY(180deg);
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Score ring on the test results. */
+.score-ring {
+  border: 6px solid var(--color-ink);
+  border-radius: 999px;
+  color: var(--color-ink);
+}
+
+@keyframes nudge {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+.nudge {
+  animation: nudge 180ms 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-inner,
+  .nudge {
+    transition: none;
+    animation: none;
+  }
 }

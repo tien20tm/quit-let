@@ -1,0 +1,15 @@
+import Link from "next/link";
+import { getT } from "@/i18n/server";
+
+export default async function NotFound() {
+  const t = await getT();
+  return (
+    <div className="mx-auto max-w-md px-4 py-16">
+      <h1 className="text-2xl font-bold">{t.notFound.title}</h1>
+      <p className="mt-2 text-muted">{t.notFound.body}</p>
+      <Link href="/home" className="btn mt-6">
+        {t.notFound.back}
+      </Link>
+    </div>
+  );
+}
